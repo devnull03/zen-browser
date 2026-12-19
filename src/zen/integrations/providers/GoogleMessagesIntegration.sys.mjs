@@ -72,7 +72,9 @@ export class nsZenGoogleMessagesIntegration extends nsZenIntegration {
           !tab.closing &&
           (parseInt(tab.getAttribute("usercontextid"), 10) || 0) ===
             this.userContextId &&
-          browser?.currentURI?.host === HOST &&
+          // about: pages have no host, and reading it throws.
+          browser?.currentURI?.schemeIs("https") &&
+          browser.currentURI.host === HOST &&
           browser.browsingContext?.currentWindowGlobal
         ) {
           return browser;
