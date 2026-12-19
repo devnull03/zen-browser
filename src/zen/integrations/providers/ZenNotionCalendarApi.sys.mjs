@@ -340,16 +340,25 @@ export function findSessionToken(values, now = Date.now()) {
       consider(value);
     }
   }
+  // The web client keeps a short-lived session token next to a long-lived
+  // refresh token, which the API refuses. A token that says it is a session
+  // wins; among the rest, the one that lasts longest.
   let best = null;
   for (const token of candidates) {
     const payload = jwtPayload(token);
     const expires = Number(payload?.exp) * 1000;
-    if (!expires || expires - 60 * 1000 <= now) {
+    const kind = String(payload?.type ?? payload?.token_use ?? "");
+    if (!expires || expires - 60 * 1000 <= now || kind === "refresh") {
       continue;
     }
-    if (!best || expires > best.expires) {
-      best = { token, expires };
+    const session = kind === "session";
+    if (
+      !best ||
+      (session && !best.session) ||
+      (session === best.session && expires > best.expires)
+    ) {
+      best = { token, expires, session };
     }
   }
-  return best;
+  return best && { token: best.token, expires: best.expires };
 }

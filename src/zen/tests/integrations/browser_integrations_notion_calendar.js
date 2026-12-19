@@ -194,6 +194,23 @@ add_task(function test_session_token() {
     latest,
     "The longest-lived token, plain or inside a JSON value"
   );
+  const session = fakeJwt(Math.floor(now / 1000) + 3600, { type: "session" });
+  const refresh = fakeJwt(Math.floor(now / 1000) + 86400 * 60, {
+    type: "refresh",
+  });
+  Assert.equal(
+    findSessionToken(
+      [JSON.stringify({ accessToken: session, refreshToken: refresh })],
+      now
+    )?.token,
+    session,
+    "The session token, not the longer-lived refresh token the API refuses"
+  );
+  Assert.equal(
+    findSessionToken([refresh], now),
+    null,
+    "A refresh token alone is no session"
+  );
 });
 
 add_task(async function test_fetch_flow() {
