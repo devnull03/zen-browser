@@ -23,6 +23,12 @@
 - name: zen.integrations.google-calendar.prompted
   value: false
 
+- name: zen.integrations.notion-calendar.enabled
+  value: true
+
+- name: zen.integrations.notion-calendar.prompted
+  value: false
+
 - name: zen.integrations.gmail.enabled
   value: true
 

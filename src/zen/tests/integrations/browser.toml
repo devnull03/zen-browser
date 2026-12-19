@@ -11,6 +11,8 @@ prefs = [
   "zen.integrations.gmail.prompted=true",
   "zen.integrations.notion.enabled=true",
   "zen.integrations.notion.prompted=true",
+  "zen.integrations.notion-calendar.enabled=true",
+  "zen.integrations.notion-calendar.prompted=true",
   "zen.integrations.figma.enabled=true",
   "zen.integrations.figma.prompted=true",
   "zen.integrations.hover-delay=50",
@@ -31,5 +33,7 @@ support-files = [
 ["browser_integrations_google_calendar.js"]
 
 ["browser_integrations_notion.js"]
+
+["browser_integrations_notion_calendar.js"]
 
 ["browser_integrations_panel.js"]

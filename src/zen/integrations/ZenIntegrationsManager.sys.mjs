@@ -25,6 +25,10 @@ const providers = [
     module: "nsZenGoogleCalendarIntegration",
   },
   {
+    path: "resource:///modules/zen/integrations/NotionCalendarIntegration.sys.mjs",
+    module: "nsZenNotionCalendarIntegration",
+  },
+  {
     path: "resource:///modules/zen/integrations/GmailIntegration.sys.mjs",
     module: "nsZenGmailIntegration",
   },

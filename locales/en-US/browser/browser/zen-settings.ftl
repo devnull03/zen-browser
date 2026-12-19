@@ -104,6 +104,7 @@ zen-settings-window-integrations-description = Hover a pinned tab or an Essentia
 zen-settings-window-integrations-enabled = Show live previews when hovering pinned tabs and Essentials
 zen-settings-window-integrations-services-header = Services
 zen-settings-window-integrations-calendar = Today’s events on Google Calendar tabs
+zen-settings-window-integrations-notion-calendar = Today’s events on Notion Calendar tabs, from every calendar connected to it
 zen-settings-window-integrations-gmail = Unread mail on Gmail tabs
 zen-settings-window-integrations-notion = Recent pages on Notion tabs
 zen-settings-window-integrations-figma = Recent files on Figma tabs

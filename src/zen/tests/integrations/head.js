@@ -15,6 +15,10 @@ ChromeUtils.defineESModuleGetters(this, {
     "resource:///modules/zen/integrations/GoogleCalendarIntegration.sys.mjs",
   nsZenIntegration:
     "resource:///modules/zen/integrations/ZenIntegration.sys.mjs",
+  nsZenNotionCalendarIntegration:
+    "resource:///modules/zen/integrations/NotionCalendarIntegration.sys.mjs",
+  NotionCalendarApi:
+    "resource:///modules/zen/integrations/ZenNotionCalendarApi.sys.mjs",
   parseEvents:
     "resource:///modules/zen/integrations/ZenGoogleCalendarAgenda.sys.mjs",
   parseInboxFeed: "resource:///modules/zen/integrations/ZenGmailFeed.sys.mjs",
@@ -311,6 +315,138 @@ function addGmailTab(url = "https://mail.google.com/mail/u/0/#inbox", options) {
 
 function addNotionTab(url = "https://app.notion.com/", options) {
   return addIntegrationTab(url, options);
+}
+
+function addNotionCalendarTab(url = "https://calendar.notion.so/", options) {
+  return addIntegrationTab(url, options);
+}
+
+/** A JWT whose payload expires at `exp` (in seconds). */
+function fakeJwt(exp, extra = {}) {
+  const encode = object =>
+    btoa(JSON.stringify(object))
+      .replace(/=+$/, "")
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_");
+  return `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ exp, ...extra })}.c2ln`;
+}
+
+/** The calendar accounts a Notion Calendar test signs in with. */
+const NOTION_CALENDAR_ACCOUNTS = [
+  { id: "acc-google", provider: "google", email: "me@gmail.com" },
+  { id: "acc-icloud", provider: "icloud", email: "me@icloud.com" },
+  { id: "acc-outlook", provider: "outlook", email: "me@outlook.com" },
+];
+
+/** A getUser answer. */
+function notionCalendarUser(accounts = NOTION_CALENDAR_ACCOUNTS) {
+  return {
+    user: { id: "user-1", email: accounts[0]?.email ?? "" },
+    accounts: accounts.map(({ id, provider, email }) => ({
+      accountId: id,
+      provider,
+      email,
+    })),
+  };
+}
+
+/** A getCalendarLists answer: one calendar per account, plus a hidden one. */
+function notionCalendarLists(queries) {
+  return {
+    results: queries.map(({ provider, accountId }) => ({
+      provider,
+      accountId,
+      calendarList: [
+        {
+          id: `${accountId}-main`,
+          summary: `${provider} main`,
+          backgroundColor: "#123456",
+        },
+        { id: `${accountId}-hidden`, summary: "Hidden", hidden: true },
+      ],
+    })),
+  };
+}
+
+/**
+ * A Google-shaped event, as getEvents gives for every provider.
+ *
+ * @param {object} event
+ */
+function notionCalendarEvent({
+  id,
+  title,
+  start,
+  end,
+  allDay = false,
+  iCalUID = `${id}@uid`,
+  ...rest
+}) {
+  const at = time =>
+    allDay
+      ? { date: new Date(time).toLocaleDateString("sv") }
+      : { dateTime: new Date(time).toISOString() };
+  return {
+    id,
+    iCalUID,
+    summary: title,
+    start: at(start),
+    end: at(end),
+    status: "confirmed",
+    ...rest,
+  };
+}
+
+/**
+ * Answers the Notion Calendar integration's POSTs.
+ *
+ * @param {object} options
+ * @param {object} [options.events] - Events by account id.
+ * @param {(token: string) => boolean} [options.accepts] - Whether a
+ *   request with this bearer token (or "" for none) is let through.
+ * @returns {sinon.SinonStub}
+ */
+function stubNotionCalendarApi(
+  sandbox,
+  integration,
+  {
+    accounts = NOTION_CALENDAR_ACCOUNTS,
+    events = {},
+    accepts = () => true,
+  } = {}
+) {
+  if (Object.hasOwn(integration, "fetch")) {
+    integration.fetch.restore();
+  }
+  return sandbox.stub(integration, "fetch").callsFake(async (url, options) => {
+    const method = /^https:\/\/calendar-api\.notion\.so\/v2\/(\w+)$/.exec(
+      url
+    )?.[1];
+    Assert.ok(method, `A Notion Calendar API call: ${url}`);
+    Assert.equal(typeof options.body, "string", "Sent as a POST with a body");
+    Assert.equal(options.headers.Origin, "https://calendar.notion.so");
+    const token = (options.headers.Authorization ?? "").replace(/^Bearer /, "");
+    if (!accepts(token)) {
+      return { status: 401, finalUrl: url, text: '{"error":"unauthorized"}' };
+    }
+    const request = JSON.parse(options.body);
+    let answer;
+    if (method === "getUser") {
+      answer = notionCalendarUser(accounts);
+    } else if (method === "getCalendarLists") {
+      answer = notionCalendarLists(request.queries);
+    } else if (method === "getEvents") {
+      answer = {
+        results: request.queries.map(query => ({
+          ...query,
+          events: (events[query.accountId] ?? []).map(notionCalendarEvent),
+        })),
+      };
+    } else {
+      return { status: 400, finalUrl: url, text: "{}" };
+    }
+    return { status: 200, finalUrl: url, text: JSON.stringify(answer) };
+  });
 }
 
 function addFigmaTab(url = "https://www.figma.com/files/recent", options) {
