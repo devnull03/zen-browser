@@ -97,6 +97,8 @@ let JSWINDOWACTORS = {
     },
     matches: ["https://messages.google.com/*"],
     messageManagerGroups: ["browsers"],
+    // The parent only shows what the page lists; it acts on none of it.
+    safeForUntrustedWebProcess: true,
     enablePreference: "zen.integrations.enabled",
   },
 };
