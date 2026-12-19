@@ -95,8 +95,11 @@ export class nsZenNotionCalendarIntegration extends nsZenIntegration {
         Services.io.newURI(CALENDAR_ORIGIN),
         originAttributes
       );
+      // Local storage opens only with a window to tie it to; any browser
+      // window does, the principal picks the origin and container.
+      const window = Services.wm.getMostRecentWindow("navigator:browser");
       const storage = Services.domStorageManager.createStorage(
-        null,
+        window,
         principal,
         principal,
         ""
