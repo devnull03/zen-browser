@@ -25,7 +25,7 @@ export class ZenIntegrationsPageParent extends JSWindowActorParent {
 
   #refresh() {
     const browser = this.browsingContext.top.embedderElement;
-    const tab = browser?.ownerGlobal?.gBrowser?.getTabForBrowser(browser);
+    const tab = browser?.documentGlobal?.gBrowser?.getTabForBrowser(browser);
     if (!tab) {
       return;
     }
