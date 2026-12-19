@@ -122,14 +122,14 @@ add_task(function test_reading_the_page() {
   );
   Assert.deepEqual(
     readConversations(pairing),
-    { signedIn: false, conversations: [] },
+    { signedIn: false, ready: true, conversations: [] },
     "The pairing page means signing in"
   );
   Assert.deepEqual(
     readConversations(
       new DOMParser().parseFromString("<p>loading</p>", "text/html")
     ),
-    { signedIn: true, conversations: [] },
+    { signedIn: true, ready: false, conversations: [] },
     "A page still loading is not taken for a signed-out one"
   );
 });
@@ -142,18 +142,39 @@ add_task(async function test_fetch_flow() {
   registerCleanupFunction(() => sandbox.restore());
   registerCleanupFunction(() => forgetContext(contextKey));
 
+  integration.pageWaitMs = 0;
   const live = sandbox.stub(integration, "liveBrowser").returns(null);
+  const wake = sandbox.stub(integration, "wakeTab").returns(false);
   const read = sandbox.stub(integration, "readPage");
 
   await ZenIntegrationsManager.refresh(integration, { force: true });
   Assert.equal(
     ZenIntegrationsManager.status(contextKey).error,
     "sign-in",
-    "Nothing read and no loaded tab: the panel offers to open it"
+    "Nothing read and no Messages tab: the panel offers to open one"
   );
 
-  live.returns({});
-  read.resolves({ signedIn: false, conversations: [] });
+  // An unloaded tab is loaded in the background and read once it draws.
+  wake.callsFake(() => {
+    live.returns({});
+    return true;
+  });
+  read
+    .onFirstCall()
+    .resolves({ signedIn: true, ready: false, conversations: [] });
+  read.resolves({ signedIn: false, ready: true, conversations: [] });
+  integration.pageWaitMs = 5000;
+  await ZenIntegrationsManager.refresh(integration, { force: true });
+  integration.pageWaitMs = 0;
+  Assert.ok(wake.calledOnce, "The unloaded tab was woken");
+  Assert.equal(read.callCount, 2, "The fetch waited for the list to draw");
+  Assert.equal(
+    ZenIntegrationsManager.status(contextKey).error,
+    "sign-in",
+    "An unpaired page means signing in"
+  );
+  wake.resetBehavior();
+  wake.returns(false);
   await ZenIntegrationsManager.refresh(integration, { force: true });
   Assert.equal(
     ZenIntegrationsManager.status(contextKey).error,
@@ -163,6 +184,7 @@ add_task(async function test_fetch_flow() {
 
   read.resolves({
     signedIn: true,
+    ready: true,
     conversations: [
       { id: "1", name: "Mom", snippet: "Dinner?", time: 2000, unread: true },
       { id: "2", name: "Sam", snippet: "ok", time: 3000, unread: false },
@@ -186,6 +208,15 @@ add_task(async function test_fetch_flow() {
     status.items.map(item => item.sender),
     ["Mom", "Ana"],
     "What was read before stays while the tab is unloaded"
+  );
+
+  live.returns({});
+  read.resolves({ signedIn: true, ready: false, conversations: [] });
+  await ZenIntegrationsManager.refresh(integration, { force: true });
+  Assert.deepEqual(
+    ZenIntegrationsManager.status(contextKey).items,
+    [],
+    "A list that never draws reads as empty, until the page says it changed"
   );
 
   live.returns({});

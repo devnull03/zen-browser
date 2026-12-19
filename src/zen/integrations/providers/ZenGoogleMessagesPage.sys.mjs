@@ -178,8 +178,9 @@ function isPairingPage(document) {
  *
  * @param {Document} document
  * @param {number} [now]
- * @returns {{signedIn: boolean, conversations: {id: string, name: string,
- *   snippet: string, time: number, unread: boolean}[]}}
+ * @returns {{signedIn: boolean, ready: boolean, conversations: {id: string,
+ *   name: string, snippet: string, time: number, unread: boolean}[]}}
+ *   `ready` is false while a signed-in page has yet to draw its list.
  */
 export function readConversations(document, now = Date.now()) {
   let nodes = [];
@@ -195,7 +196,8 @@ export function readConversations(document, now = Date.now()) {
     ].filter(link => !/\/web\/conversations\/new\b/.test(link.href));
   }
   if (!nodes.length) {
-    return { signedIn: !isPairingPage(document), conversations: [] };
+    const pairing = isPairingPage(document);
+    return { signedIn: !pairing, ready: pairing, conversations: [] };
   }
   const conversations = [];
   const seen = new Set();
@@ -227,7 +229,7 @@ export function readConversations(document, now = Date.now()) {
       unread: isUnread(item, link),
     });
   }
-  return { signedIn: true, conversations };
+  return { signedIn: true, ready: true, conversations };
 }
 
 /**
