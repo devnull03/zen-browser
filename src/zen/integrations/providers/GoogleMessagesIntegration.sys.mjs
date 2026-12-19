@@ -122,11 +122,11 @@ export class nsZenGoogleMessagesIntegration extends nsZenIntegration {
     if (!tab) {
       return false;
     }
-    const { gBrowser } = tab.ownerGlobal;
+    const { gBrowser } = tab.documentGlobal;
     gBrowser.insertBrowser(tab);
     // SessionStore restores the tab's saved history on this event.
     gBrowser.tabContainer.dispatchEvent(
-      new tab.ownerGlobal.CustomEvent("TabSplitViewActivate", {
+      new tab.documentGlobal.CustomEvent("TabSplitViewActivate", {
         detail: { tabs: [tab] },
       })
     );
