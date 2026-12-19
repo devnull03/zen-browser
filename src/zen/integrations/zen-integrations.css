@@ -128,11 +128,14 @@
   display: flex;
   gap: var(--zen-space-4);
   justify-content: center;
+  /* Stay clear of the panel's actions, even with a long provider name. */
+  max-width: 100%;
 
   toolbarbutton {
     margin: 0;
     padding: var(--zen-space-8);
     justify-content: center;
+    min-width: 0;
   }
 
   .zen-ghost-button {
@@ -143,6 +146,10 @@
     position: relative;
     z-index: 1;
     margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   &[stacked] {
