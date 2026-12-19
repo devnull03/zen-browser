@@ -25,6 +25,7 @@ const resolve = arguments[arguments.length - 1];
     gmail: "https://mail.google.com/mail/u/0/#inbox",
     notion: "https://app.notion.com/",
     "google-messages": "https://messages.google.com/web/conversations",
+    "notion-calendar": "https://calendar.notion.so/",
   };
   const report = {};
   const created = [];
