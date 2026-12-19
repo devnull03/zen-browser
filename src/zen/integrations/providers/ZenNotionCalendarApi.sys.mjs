@@ -39,6 +39,10 @@ function walk(json, visit, context = {}, depth = 0) {
       inner[key] = json[key];
     }
   }
+  // getUser names an account's provider in `providerName`.
+  if (!json.provider && typeof json.providerName === "string") {
+    inner.provider = json.providerName;
+  }
   if (visit(json, inner)) {
     return;
   }
@@ -80,7 +84,9 @@ export function accountsOf(json) {
   const seen = new Set();
   walk(json, node => {
     const accountId = node.accountId ?? node.id;
-    const provider = providerOf(node.provider ?? node.type ?? node.kind);
+    const provider = providerOf(
+      node.provider ?? node.providerName ?? node.type ?? node.kind
+    );
     const email = node.email ?? node.accountEmail ?? node.emailAddress ?? "";
     if (
       typeof accountId !== "string" ||
