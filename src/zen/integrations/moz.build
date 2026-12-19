@@ -8,13 +8,20 @@ EXTRA_JS_MODULES.zen.integrations += [
     "providers/GmailIntegration.sys.mjs",
     "providers/GoogleCalendarIntegration.sys.mjs",
     "providers/GoogleIntegration.sys.mjs",
+    "providers/GoogleMessagesIntegration.sys.mjs",
     "providers/NotionIntegration.sys.mjs",
     "providers/ZenFigmaApi.sys.mjs",
     "providers/ZenGithubPulls.sys.mjs",
     "providers/ZenGmailFeed.sys.mjs",
     "providers/ZenGoogleCalendarAgenda.sys.mjs",
+    "providers/ZenGoogleMessagesPage.sys.mjs",
     "providers/ZenNotionApi.sys.mjs",
     "ZenIntegration.sys.mjs",
     "ZenIntegrationsManager.sys.mjs",
     "ZenIntegrationsUI.sys.mjs",
+]
+
+FINAL_TARGET_FILES.actors += [
+    "actors/ZenIntegrationsPageChild.sys.mjs",
+    "actors/ZenIntegrationsPageParent.sys.mjs",
 ]

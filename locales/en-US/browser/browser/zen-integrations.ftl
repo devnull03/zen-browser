@@ -8,6 +8,8 @@ zen-integrations-compose-events =
     .title = New event
 zen-integrations-compose-messages =
     .title = New message
+zen-integrations-compose-chats =
+    .title = New conversation
 zen-integrations-compose-pages =
     .title = New page
 zen-integrations-compose-files =
@@ -36,6 +38,8 @@ zen-integrations-menu-disable-events =
     .label = Turn Off Calendar Previews
 zen-integrations-menu-disable-messages =
     .label = Turn Off Inbox Previews
+zen-integrations-menu-disable-chats =
+    .label = Turn Off Message Previews
 zen-integrations-menu-disable-pages =
     .label = Turn Off Page Previews
 zen-integrations-menu-disable-files =
@@ -46,6 +50,9 @@ zen-integrations-prompt-events = See your upcoming { $provider } events when you
 # Variables:
 #   $provider (String): the service, for example "Gmail"
 zen-integrations-prompt-messages = See your unread { $provider } mail when you hover this tab.
+# Variables:
+#   $provider (String): the service, for example "Google Messages"
+zen-integrations-prompt-chats = See your unread { $provider } texts when you hover this tab.
 # Variables:
 #   $provider (String): the service, for example "Notion"
 zen-integrations-prompt-pages = See your recent { $provider } pages when you hover this tab.
@@ -64,6 +71,9 @@ zen-integrations-sign-in-events = Sign in to { $provider } in this tab to see yo
 #   $provider (String): the service, for example "Gmail"
 zen-integrations-sign-in-messages = Sign in to { $provider } in this tab to see your mail here.
 # Variables:
+#   $provider (String): the service, for example "Google Messages"
+zen-integrations-sign-in-chats = Open { $provider } in this tab and pair your phone to see your texts here.
+# Variables:
 #   $provider (String): the service, for example "Notion"
 zen-integrations-sign-in-pages = Sign in to { $provider } in this tab to see your pages here.
 # Variables:
@@ -80,6 +90,9 @@ zen-integrations-failed-events = Couldn’t read your { $provider } events.
 #   $provider (String): the service, for example "Gmail"
 zen-integrations-failed-messages = Couldn’t read your { $provider } mail.
 # Variables:
+#   $provider (String): the service, for example "Google Messages"
+zen-integrations-failed-chats = Couldn’t read your { $provider } texts.
+# Variables:
 #   $provider (String): the service, for example "Notion"
 zen-integrations-failed-pages = Couldn’t read your { $provider } pages.
 # Variables:
@@ -88,6 +101,7 @@ zen-integrations-failed-files = Couldn’t read your { $provider } files.
 zen-integrations-retry =
     .label = Try again
 zen-integrations-empty-messages = No unread mail
+zen-integrations-empty-chats = No unread texts
 zen-integrations-empty-pages = No recent pages
 zen-integrations-empty-files = No recent files
 
@@ -98,6 +112,7 @@ zen-integrations-pull-open = Open
 zen-integrations-pull-merged = Merged
 zen-integrations-pull-closed = Closed
 zen-integrations-mail-no-subject = (No subject)
+zen-integrations-chat-no-text = (Attachment)
 # Variables:
 #   $minutes (Number): minutes since the message arrived
 zen-integrations-age-minutes = { $minutes }m

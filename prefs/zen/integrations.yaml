@@ -29,6 +29,12 @@
 - name: zen.integrations.gmail.prompted
   value: false
 
+- name: zen.integrations.google-messages.enabled
+  value: true
+
+- name: zen.integrations.google-messages.prompted
+  value: false
+
 - name: zen.integrations.notion.enabled
   value: true
 

@@ -84,6 +84,9 @@
 - name: services.sync.prefs.sync.zen.integrations.gmail.enabled
   value: true
 
+- name: services.sync.prefs.sync.zen.integrations.google-messages.enabled
+  value: true
+
 - name: services.sync.prefs.sync.zen.integrations.notion.enabled
   value: true
 

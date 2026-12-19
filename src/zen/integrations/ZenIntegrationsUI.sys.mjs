@@ -250,7 +250,7 @@ export class ZenIntegrationsUI extends ZenUIComponent {
             sublabel = essential ? null : this.#nextEventSublabel(items, now);
           }
         } else if (
-          integration.kind === "messages" &&
+          (integration.kind === "messages" || integration.kind === "chats") &&
           !essential &&
           items.length
         ) {
@@ -1132,6 +1132,7 @@ export class ZenIntegrationsUI extends ZenUIComponent {
     return {
       events: this.#renderEvents,
       messages: this.#renderMessages,
+      chats: this.#renderMessages,
       pages: this.#renderPages,
       files: this.#renderPages,
       pull: this.#renderPull,
@@ -1225,7 +1226,9 @@ export class ZenIntegrationsUI extends ZenUIComponent {
       if (!item.title) {
         this.document.l10n.setAttributes(
           subject,
-          "zen-integrations-mail-no-subject"
+          this.#integration?.kind === "chats"
+            ? "zen-integrations-chat-no-text"
+            : "zen-integrations-mail-no-subject"
         );
       }
       row.appendChild(subject);

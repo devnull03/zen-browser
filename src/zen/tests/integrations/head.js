@@ -11,6 +11,8 @@ ChromeUtils.defineESModuleGetters(this, {
   findAccountEmail:
     "resource:///modules/zen/integrations/ZenGoogleCalendarAgenda.sys.mjs",
   messageIdOf: "resource:///modules/zen/integrations/ZenGmailFeed.sys.mjs",
+  GoogleMessagesPage:
+    "resource:///modules/zen/integrations/ZenGoogleMessagesPage.sys.mjs",
   nsZenGoogleCalendarIntegration:
     "resource:///modules/zen/integrations/GoogleCalendarIntegration.sys.mjs",
   nsZenIntegration:
@@ -311,6 +313,42 @@ function addGmailTab(url = "https://mail.google.com/mail/u/0/#inbox", options) {
 
 function addNotionTab(url = "https://app.notion.com/", options) {
   return addIntegrationTab(url, options);
+}
+
+function addMessagesTab(
+  url = "https://messages.google.com/web/conversations",
+  options
+) {
+  return addIntegrationTab(url, options);
+}
+
+/**
+ * A Messages for web conversation list, in the app's markup.
+ *
+ * @param {{id: string, name: string, snippet?: string, time?: string,
+ *   unread?: boolean}[]} conversations
+ * @returns {Document}
+ */
+function messagesPage(conversations) {
+  const items = conversations
+    .map(
+      ({ id, name, snippet = "", time = "", unread = false }) => `
+    <mws-conversation-list-item>
+      <a href="/web/conversations/${id}" class="list-item${unread ? " unread" : ""}"
+         data-e2e-is-unread="${unread}">
+        <div class="text-content">
+          <h2 class="name" data-e2e-conversation-name>${name}</h2>
+          <mws-conversation-snippet><span class="snippet-text">${snippet}</span></mws-conversation-snippet>
+        </div>
+        <mws-relative-timestamp>${time}</mws-relative-timestamp>
+      </a>
+    </mws-conversation-list-item>`
+    )
+    .join("");
+  return new DOMParser().parseFromString(
+    `<html><body><mws-conversations-list><a href="/web/conversations/new">Start chat</a>${items}</mws-conversations-list></body></html>`,
+    "text/html"
+  );
 }
 
 function addFigmaTab(url = "https://www.figma.com/files/recent", options) {

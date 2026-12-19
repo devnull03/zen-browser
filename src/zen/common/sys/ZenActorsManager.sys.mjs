@@ -86,6 +86,19 @@ let JSWINDOWACTORS = {
     safeForUntrustedWebProcess: true,
     enablePreference: "zen.view.drag-window-from-content",
   },
+  // Reads integration items that only a loaded page can see. Created only
+  // when an integration asks for it.
+  ZenIntegrationsPage: {
+    parent: {
+      esModuleURI: "resource:///actors/ZenIntegrationsPageParent.sys.mjs",
+    },
+    child: {
+      esModuleURI: "resource:///actors/ZenIntegrationsPageChild.sys.mjs",
+    },
+    matches: ["https://messages.google.com/*"],
+    messageManagerGroups: ["browsers"],
+    enablePreference: "zen.integrations.enabled",
+  },
 };
 
 if (!Services.appinfo.inSafeMode) {

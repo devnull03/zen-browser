@@ -1,0 +1,11 @@
+<!--
+   - This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/.
+   -->
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="4" y="4" width="24" height="19" rx="5" fill="#1A73E8"/>
+<path d="M8 21H15L8 28V21Z" fill="#1A73E8"/>
+<rect x="9.5" y="10" width="13" height="2.5" rx="1.25" fill="white"/>
+<rect x="9.5" y="14.5" width="8.5" height="2.5" rx="1.25" fill="white"/>
+</svg>

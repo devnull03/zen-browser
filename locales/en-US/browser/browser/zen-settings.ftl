@@ -105,6 +105,7 @@ zen-settings-window-integrations-enabled = Show live previews when hovering pinn
 zen-settings-window-integrations-services-header = Services
 zen-settings-window-integrations-calendar = Today’s events on Google Calendar tabs
 zen-settings-window-integrations-gmail = Unread mail on Gmail tabs
+zen-settings-window-integrations-google-messages = Unread texts on Google Messages tabs
 zen-settings-window-integrations-notion = Recent pages on Notion tabs
 zen-settings-window-integrations-figma = Recent files on Figma tabs
 zen-settings-window-spaces-header = Spaces

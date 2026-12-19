@@ -9,6 +9,8 @@ prefs = [
   "zen.integrations.google-calendar.prompted=true",
   "zen.integrations.gmail.enabled=true",
   "zen.integrations.gmail.prompted=true",
+  "zen.integrations.google-messages.enabled=true",
+  "zen.integrations.google-messages.prompted=true",
   "zen.integrations.notion.enabled=true",
   "zen.integrations.notion.prompted=true",
   "zen.integrations.figma.enabled=true",
@@ -27,6 +29,8 @@ support-files = [
 ["browser_integrations_github.js"]
 
 ["browser_integrations_gmail.js"]
+
+["browser_integrations_google_messages.js"]
 
 ["browser_integrations_google_calendar.js"]
 

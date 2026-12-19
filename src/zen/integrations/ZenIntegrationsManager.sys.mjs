@@ -29,6 +29,10 @@ const providers = [
     module: "nsZenGmailIntegration",
   },
   {
+    path: "resource:///modules/zen/integrations/GoogleMessagesIntegration.sys.mjs",
+    module: "nsZenGoogleMessagesIntegration",
+  },
+  {
     path: "resource:///modules/zen/integrations/NotionIntegration.sys.mjs",
     module: "nsZenNotionIntegration",
   },
